@@ -1,0 +1,52 @@
+<div class="grid surface-section text-800 m-auto flex flex-column">
+  <div class="col-12 md:col-6 pl-8 pb-2 text-left md:text-center flex destaques-titulo-class">
+    <h2 class="block text-6xl mb-1">Meus <span>anúncios</span></h2>
+  </div>
+</div>
+
+<div class="grid w-9 m-auto flex-column mt-3">
+  <div class="col-12 flex flex-row justify-content-between">
+    <div class="fonte cursor-pointer align-items-center inline-flex text-blue-500" (click)="goBack()">
+      <i class="pi pi-angle-left text-4xl text-blue-500"></i>
+      <p>Voltar</p>
+    </div>
+    <button routerLink="/create-advertisement" pButton type="button" label="Criar anúncio" icon="pi pi-plus" iconPos="right" class="p-button-sm p-1"></button>
+  </div>
+  <div *ngIf="advertisements.length > 0">
+    <div *ngFor="let advertisement of advertisements">
+      <div class="col-12">
+        <div class="surface-card shadow-2 p-3 border-round fonte relative" [style]="{'min-height':'200px', 'max-height':'200px'}">
+          <div class="flex justify-content-between">
+            <div class="flex flex-row align-content-start">
+              <img [routerLink]="['/advertisements', advertisement.id]" src="{{advertisement.ad_FireStore_imgUrl}}" alt="ad-image" [style]="{'width':'12rem', 'max-height':'11rem', 'max-width':'12rem'}" class="cursor-pointer">
+              <div class="flex flex-column">
+                <p [routerLink]="['/advertisements', advertisement.id]" class="ml-3 cursor-pointer fonte">{{advertisement.adTitle}}</p>
+                <p class="mt-8 ml-3 fonte text-sm">{{advertisement.districtName}}</p>
+              </div>
+            </div>
+            <div>
+              <p *ngIf="advertisement.isForAdoption == true">Adoção</p>
+              <p *ngIf="advertisement.isMissing == true">Procura-se</p>
+              <p *ngIf="advertisement.adPrice != 0">{{advertisement.adPrice}}€</p>
+              <div class="absolute bottom-0 right-0 p-3 flex flex-column align-items-center">
+                <i [routerLink]="['/my-advertisements/update-advertisement', advertisement.id]" class="pi pi-pencil mb-3 cursor-pointer pencil"></i>
+                <i class="pi pi-trash cursor-pointer bin" (click)="DeleteAdvertisement(advertisement.id)"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="advertisements.length <= 0">
+    <div class="col-12">
+      <div class="grid surface-section text-800 m-auto mt-1 flex flex-column">
+        <div class="col-12 md:col-6 p-6 text-center md:text-center flex m-auto destaques-titulo-class">
+          <span class="block text-2xl mb-1 m-auto fonte">Ainda não foram criados anúncios.</span>
+        </div>
+        <img src="../../../assets/dog.png" alt="image" class="m-auto w-15rem">
+      </div>
+    </div>
+  </div>
+  <p-paginator [showFirstLastIcon]="false" [rows]="this.pageSize" [totalRecords]="this.totalCount" (onPageChange)="getUserAdvertisements($event.page + 1)"></p-paginator>
+</div>

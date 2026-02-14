@@ -1,0 +1,18 @@
+::ng-deep.p-menubar{
+    height: auto;
+    border-radius: 0;
+}
+.p-button-sm{
+    margin-right: 1.5rem;
+    border: 0;
+    margin-bottom: 0.5rem;
+}
+
+.p-button-sm:last-child{
+    margin-right: 0.5rem;
+}
+
+.userWrapper{
+    display: flex;
+    cursor: pointer;
+}

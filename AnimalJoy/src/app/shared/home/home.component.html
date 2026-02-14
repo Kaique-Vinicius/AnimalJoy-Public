@@ -1,0 +1,60 @@
+<div class="grid surface-section text-800 m-auto mt-8 flex flex-column">
+  <div class="col-12 md:col-6 p-6 text-center md:text-center flex m-auto destaques-titulo-class">
+    <h2 class="block text-6xl mb-1 m-auto">Comece por <span routerLink="/create-advertisement" class="cursor-pointer">aqui</span></h2>
+  </div>
+  <span class="m-auto mb-7 fonte text-center">Tudo começa com um clique...</span>
+  <button routerLink="/create-advertisement" pButton type="button" label="Criar anúncio" icon="pi pi-plus" iconPos="right" class="m-auto"></button>
+</div>
+
+<div class="grid surface-section text-800 m-auto mt-8">
+  <div class="col-12 md:col-6 p-6 text-center md:text-center flex m-auto destaques-titulo-class">
+    <h2 class="block text-6xl mb-1 m-auto">Eventos em <span> Destaque</span></h2>
+  </div>
+</div>
+
+<div class="grid w-9 m-auto">
+  <div *ngIf="events.length <= 0" class="m-auto">
+    <div class="col-12 m-auto">
+      <div class="grid surface-section text-800 m-auto mt-1 flex flex-column">
+        <div class="col-12 md:col-6 p-6 text-center md:text-center flex m-auto destaques-titulo-class">
+          <span class="block text-2xl mb-1 m-auto fonte">Ainda não foram adicionados eventos.</span>
+        </div>
+        <img src="../../../assets/dog.png" alt="image" class="m-auto w-15rem">
+      </div>
+    </div>
+  </div>
+  <div *ngIf="events.length > 0">
+    <div *ngFor="let event of events">
+      <div class="m-auto col-12 lg:col-3">
+        <p-card class="p-3 h-full flex flex-column surface-card" header="{{event.eventName}}" styleClass="p-card-shadow" [style]="{'height':'30rem'}" class="cursor-pointer">
+          <ng-template class="p-0" pTemplate="header">
+            <img [routerLink]="['/view-event', event.ID]" src="{{event.eventFireStore_imgUrl}}" alt="Imagem do anuncio" class="cursor-pointer">
+          </ng-template>
+          <ng-template class="flex-grow-1" pTemplate="footer">
+            <p class="ad-info">{{event.districtName}}</p>
+            <div class="card-info-footer">
+              <div class="price-and-favorite flex justify-content-between">
+                <h4>{{event.eventDate?.substring(0,10)}} | {{event.eventDateEnd?.substring(0,10)}}</h4>
+              </div>
+            </div>
+          </ng-template>
+        </p-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid surface-section text-800 m-auto mt-8 flex flex-column border-1 border-blue-600">
+  <div class="col-12 md:col-6 p-6 text-center md:text-center flex flex-column m-auto destaques-titulo-class">
+    <h2 class="block text-3xl mb-1 m-auto">PAP desenvolvida <span>por:</span></h2>
+    <span class="text-xl mt-2">Kaique Marques | Nº 2219104 | 3º Ano TGPSI-I</span>
+    <p-divider></p-divider>
+    <h2 class="block text-3xl mb-1 m-auto">Web Site desenvolvido <span>utilizando:</span></h2>
+    <span class="text-xl mt-2">Angular | .NET | Sql Server | PrimeNG | SweetAlerts2 | Firebase</span>
+    <p-divider></p-divider>
+    <h2 class="block text-3xl mb-1 m-auto">Dúvidas? <span>Contacte-me:</span></h2>
+    <span class="text-sm mt-2">kaique.vinicius.profissional@gmail.com</span>
+  </div>
+</div>
+
+

@@ -1,0 +1,23 @@
+<div class="navBar w-screen">
+    <p-menubar class="w-screen" [model]="items" [style]="{'padding':'0px'}" *ngIf="authService.isLoggedIn == false">
+        <ng-template pTemplate="start">
+            <img routerLink="" src="../../../assets/new-logo-removebg-preview.png" alt="Logo-Image" height="50" class="m-4 cursor-pointer">
+        </ng-template>
+        <ng-template pTemplate="end">
+            <button routerLink = "/login" pButton type="button" label="Entrar" class="p-button-sm entrar bg-blue-500 mr-5"></button>
+        </ng-template>
+    </p-menubar>
+
+    <p-menubar class="w-screen" [model]="items" [style]="{'padding':'0px'}" *ngIf="authService.isLoggedIn == true">
+        <ng-template pTemplate="start">
+            <img routerLink="" src="../../../assets/new-logo-removebg-preview.png" alt="Logo-Image" height="50" class="m-4 cursor-pointer">
+        </ng-template>
+        <ng-template pTemplate="end">
+            <div class="userWrapper" (click)="menu.toggle($event)">
+                <p class="mr-3">{{userName}}</p>
+                <p-avatar [image]="ImgSrc" shape = "circle" size="large" class="pr-3"></p-avatar>
+                <p-slideMenu [style]="{'justify-content':'center'}" #menu [model]="items2" [popup]="true" [menuWidth]= "200" [viewportHeight]="250" [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'"></p-slideMenu>
+            </div>
+        </ng-template>
+    </p-menubar>
+</div>

@@ -1,0 +1,93 @@
+<form [formGroup]="formGroup">
+  <p-sidebar [(visible)]="display">
+    <h1 class="fonte text-2xl pl-3">Filtros</h1>
+    <hr class="m-auto w-15rem">
+    <div class="flex flex-column pl-4 mt-2">
+      <label for="EspeciesSide" class="fonte mt-5">Espécies</label>
+      <p-dropdown formControlName="selSpecies" (onChange)="getRaces()" [optionValue]="species.id" [options]="species" id="EspeciesSide" placeholder="Espécie" optionLabel="speciesName" class="mt-3"></p-dropdown>
+
+      <label for="RacasSide" class="fonte mt-5">Raças</label>
+      <p-dropdown formControlName="selRaces" [optionValue]="races.ID" id="RacasSide" [options]="races" placeholder="Raças" optionLabel="RaceName" class="mt-3"></p-dropdown>
+
+      <label for="PorteSide" class="fonte mt-5">Portes</label>
+      <p-dropdown formControlName="selSize" [optionValue]="sizes.id" [options]="sizes" id="PorteSide" placeholder="Portes" optionLabel="size" class="mt-3"></p-dropdown>
+
+      <label for="DistritoSide" class="fonte mt-5">Distrito</label>
+      <p-dropdown formControlName="selDistrict" [optionValue]="districts.id" [options]="districts" id="DistritoSide" placeholder="Distrito" optionLabel="districtName" class="mt-3"></p-dropdown>
+    </div>
+    <div class="w-full m-auto flex flex-column mt-8">
+      <p-button type="button" icon="pi pi-times" label="Limpar filtros" class="m-auto" (click)="cleanFilters(1)"></p-button>
+      <p-button type="button" icon="pi pi-search" label="Aplicar filtros" class="m-auto mt-3" (click)="GetFilteredAds(1)"></p-button>
+    </div>
+  </p-sidebar>
+</form>
+
+<div class="grid">
+    <form [formGroup]="formGroup">
+      <div class="col-fixed " style="width: 16rem">
+        <p-button type="text" (click)="display = true" icon="pi pi-filter-fill" class="block lg:hidden md:hidden"></p-button>
+        <div class="mt-2 hidden lg:block">
+          <div class="flex flex-column p-3">
+            <h1 class="fonte text-2xl">Filtros</h1>
+            <hr class="m-auto w-13rem">
+            <label for="Especies" class="fonte mt-5 text-base">Espécies</label>
+            <p-dropdown formControlName="selSpecies" (onChange)="getRaces()" [optionValue]="species.id" [options]="species" id="Especies" placeholder="Espécie" optionLabel="speciesName" class="mt-3"></p-dropdown>
+
+            <label for="Racas" class="fonte mt-5 text-base">Raças</label>
+            <p-dropdown formControlName="selRaces" [optionValue]="races.ID" id="Racas" [options]="races" placeholder="Raças" optionLabel="RaceName" class="mt-3"></p-dropdown>
+
+            <label for="Porte" class="fonte mt-5 text-base">Portes</label>
+            <p-dropdown formControlName="selSize" [optionValue]="sizes.id" [options]="sizes" id="Porte" placeholder="Portes" optionLabel="size" class="mt-3"></p-dropdown>
+
+            <label for="Distrito" class="fonte mt-5 text-base">Distrito</label>
+            <p-dropdown formControlName="selDistrict" [optionValue]="districts.id" [options]="districts" id="Distrito" placeholder="Distrito" optionLabel="districtName" class="mt-3"></p-dropdown>
+          </div>
+          <div class="w-full m-auto flex flex-column mt-6">
+            <p-button type="button" icon="pi pi-times" label="Limpar filtros" class="m-auto" (click)="cleanFilters(1)"></p-button>
+            <p-button type="button" icon="pi pi-search" label="Aplicar filtros" class="m-auto mt-3" (click)="GetFilteredAds(1)"></p-button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="col mt-2">
+      <form [formGroup]="formGroup">
+        <div class="w-8 m-auto flex flex-row align-items-center">
+          <input formControlName="searchInput" type="text" pInputText placeholder="Pesquise aqui..." class="w-full m-auto" (input)="GetFilteredAds(1)"/>
+          <p-button type="button" label="Pesquisar" icon="pi pi-search" iconPos="right" class="p-3 m-auto" (click)="GetFilteredAds(1)"></p-button>
+        </div>
+      </form>
+      <div *ngIf="this.advertisements.length <= 0">
+        <div class="grid surface-section text-800 m-auto mt-1 flex flex-column">
+          <div class="col-12 md:col-6 p-6 text-center md:text-center flex m-auto destaques-titulo-class">
+            <span class="block text-2xl mb-1 m-auto fonte">Nenhum animal está a procura de um lar no momento. Ainda bem!</span>
+          </div>
+            <img src="../../../assets/happy.png" alt="image" class="m-auto w-15rem">
+          </div>
+      </div>
+      <div *ngIf="this.advertisements.length > 0">
+        <div *ngFor="let advertisement of advertisements">
+          <div class="col-12 w-9 m-auto mt-5">
+            <div class="surface-card shadow-2 p-3 border-round font relative" [style]="{'min-height':'200px', 'max-height':'200px'}">
+              <div class="flex justify-content-between">
+                <div class="flex flex-row align-content-start">
+                  <img [routerLink]="['/advertisements', advertisement.id]" src="{{advertisement.ad_FireStore_imgUrl}}" alt="ad-image" [style]="{'width':'12rem', 'max-height':'11rem', 'max-width':'12rem'}" class="cursor-pointer">
+                  <div class="flex flex-column">
+                    <p [routerLink]="['/advertisements', advertisement.id]" class="ml-3 cursor-pointer fonte">{{advertisement.adTitle}}</p>
+                    <p class="mt-8 ml-3 fonte text-sm">{{advertisement.districtName}}</p>
+                  </div>
+                </div>
+                <div class="absolute bottom-0 right-0 p-3 flex flex-column align-items-center">
+                  <div *ngIf="this.userID == advertisement.userID">
+                    <span class="fonte text-sm">Meu anúncio</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p-paginator [showFirstLastIcon]="false" [rows]="this.pageSize" [totalRecords]="this.totalCount" (onPageChange)="getAdvertisements($event.page + 1)"></p-paginator>
+      </div>
+    </div>
+  </div>
+
+

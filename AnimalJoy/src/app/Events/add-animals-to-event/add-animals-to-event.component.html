@@ -1,0 +1,60 @@
+<form [formGroup]="formGroup" (ngSubmit)="addAnimal()">
+  <div routerLink="/my-events" class="fonte cursor-pointer align-items-center inline-flex text-blue-500 p-4">
+    <i class="pi pi-angle-left text-4xl text-blue-500"></i>
+    <p>Voltar</p>
+  </div>
+  <div class="grid surface-section text-800 m-0">
+    <div class="col-12 md:col-6 p-6 m-auto pt-7 text-center flex">
+      <h3 class="block text-4xl mb-1 m-auto titulo fonte">Adicionar animais</h3>
+    </div>
+    <div class="col-12 w-9 surface-card h-full shadow-2 border-round m-auto" styleClass="p-card-shadow">
+      <div class="flex flex-column mt-2 p-4">
+        <div class="flex flex-row align-items-center">
+          <label for="selSpecies" class="fonte mr-3">Espécies: </label>
+          <p-dropdown id="selSpecies" formControlName="selSpecies" (onChange)="getRaces()" [optionValue]="species.id" [options]="species" optionLabel="speciesName" placeholder="Selecione uma espécie" [ngClass]="{'ng-dirty': selSpecies!.invalid && selSpecies!.touched}"></p-dropdown>
+          <div *ngIf="selSpecies!.invalid && (selSpecies!.dirty || selSpecies!.touched)">
+            <p *ngIf="selSpecies!.errors?.['required']" class="p-error mt-0 fonte text-sm">Campo obrigatório</p>
+          </div>
+        </div>
+        <div class="flex flex-row align-items-center mt-3">
+          <label for="selRaces" class="fonte mr-4">Raças: </label>
+          <p-dropdown id="selRaces" class="ml1" formControlName="selRaces" [optionValue]="races.ID" [options]="races" optionLabel="RaceName" placeholder="Selecione uma raça" [ngClass]="{'ng-dirty': selRaces!.invalid && selRaces!.touched}"></p-dropdown>
+          <div *ngIf="selRaces!.invalid && (selRaces!.dirty || selRaces!.touched)">
+            <p *ngIf="selRaces!.errors?.['required']" class="p-error mt-0 fonte text-sm">Campo obrigatório</p>
+          </div>
+        </div>
+        <div class="flex flex-row align-items-center mt-3">
+          <label for="selSizes" class="fonte mr-5">Porte: </label>
+          <p-dropdown id="selSizes" class="ml2" formControlName="selSizes" [optionValue]="sizes.id" [options]="sizes" optionLabel="size" placeholder="Informe o porte" [ngClass]="{'ng-dirty': selSizes!.invalid && selSizes!.touched}"></p-dropdown>
+          <div *ngIf="selSizes!.invalid && (selSizes!.dirty || selSizes!.touched)">
+            <p *ngIf="selSizes!.errors?.['required']" class="p-error mt-0 fonte text-sm">Campo obrigatório</p>
+          </div>
+        </div>
+      </div>
+      <div class="w-10rem mt-7 flex m-auto">
+        <button pButton [disabled]="formGroup.invalid" label="Adicionar animal" icon="pi pi-plus" class="flex-grow-1 w-11rem m-1"></button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<h3 class="m-auto mt-8 w-9 fonte text-3xl text-800">Animais adicionados: </h3>
+<div class="w-9 m-auto mt-4">
+  <div *ngIf="this.animals.length <= 0">
+    <div class="w-9 m-auto">
+      <h1 class="text-4xl m-auto fonte">Ainda não foram adicionados animais ao evento.</h1>
+    </div>
+  </div>
+  <div *ngIf="this.animals.length > 0">
+    <div *ngFor="let animal of animals">
+      <div class="surface-card h-full shadow-2 border-round m-auto w-9 mt-4 mb-2 p-4 flex flex-column relative" styleClass="p-card-shadow">
+        <span class="fonte text-2xl">Espécie: {{animal.speciesName}}</span>
+        <span class="fonte text-2xl mt-2">Raça: {{animal.RaceName}}</span>
+        <span class="fonte text-2xl mt-2">Porte: {{animal.Size}}</span>
+        <div class="absolute bottom-0 right-0 p-3 flex flex-column align-items-center">
+          <i class="pi pi-trash cursor-pointer bin hover" (click)="DeleteAnimal(animal.animalID)"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

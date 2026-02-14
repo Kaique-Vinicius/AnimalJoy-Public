@@ -1,0 +1,94 @@
+<div class="fonte align-items-center flex flex-row justify-content-between p-4">
+  <div class="flex flex-row align-items-center text-blue-500 cursor-pointer" (click)="goBack()">
+    <i class="pi pi-angle-left text-4xl"></i>
+    <p>Voltar</p>
+  </div>
+  <div *ngIf="isEventOwner" class="flex flex-row align-items-center">
+    <p>Meu anúncio</p>
+  </div>
+  <div *ngIf="isEventOwner == false" class="flex flex-row align-items-center">
+    <div *ngIf="favorite[0]?.eventID == this.eventId" class="flex flex-row align-items-center cursor-pointer">
+      <p-button label="Favorito" icon="pi pi-heart-fill" iconPos="left" (click)="RemoveFromFavorite()"></p-button>
+    </div>
+    <div *ngIf="favorite[0]?.eventID == undefined" class="flex flex-row align-items-center cursor-pointer">
+      <p-button label="Favoritar" icon="pi pi-heart" iconPos="left" (click)="AddToFavorites()"></p-button>
+    </div>
+  </div>
+</div>
+<div class="grid">
+  <div class="col-8">
+    <div class="grid">
+      <div class="col-12">
+        <div class="flex flex-column p-3 border-round shadow-2 h-30rem">
+          <img src="{{eventImage}}" alt="Foto evento" class="advertisement-photo">
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="flex flex-column p-3 border-round shadow-2">
+          <span class="fonte p-3">Título: {{eventTitle}}</span>
+          <div class="flex flex-row">
+            <i class="pi pi-calendar ml-3" style="font-size: 1.7rem; color: #0b9cd7"></i>
+            <span class="text-xl fonte ml-4 flex-grow-1">{{eventDate}} | {{eventDateEnd}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="flex flex-column" style="width: 100%">
+          <h2 class="fonte text-4xl pl-5">Descrição:</h2>
+          <div class="flex flex-colum mt-2 pl-4">
+            <textarea [rows]="7" [cols]="150" readonly placeholder="{{eventDescription}}" pInputTextarea [style]="{'resize':'none', 'border':'0'}" class="cursor-auto border-0"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="flex flex-column" style="width: 100%">
+          <h2 class="fonte text-4xl pl-5">Animais do evento:</h2>
+          <div *ngIf="this.eventAnimals.length <= 0">
+            <span class="fonte pl-5">Ainda não foram adicionados animais ao evento.</span>
+          </div>
+          <div *ngIf="this.eventAnimals.length > 0">
+            <div *ngFor="let animal of eventAnimals">
+              <div class="surface-card h-full shadow-2 border-round w-9 mt-4 mb-2 p-4 flex flex-column relative" styleClass="p-card-shadow">
+                <span class="fonte text-2xl">Espécies: {{animal.speciesName}}</span>
+                <span class="fonte text-2xl mt-2">Raça: {{animal.RaceName}}</span>
+                <span class="fonte text-2xl mt-2">Porte: {{animal.Size}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="grid">
+      <div class="col-12">
+        <div class="flex flex-column col-12 shadow-2 p-3 border-round">
+          <div class="flex flex-row align-content-start">
+            <p-avatar image="{{userImage}}" size="xlarge" shape="circle"></p-avatar>
+            <span class="text-xl fonte ml-4 flex-grow-1">{{userName}}</span>
+          </div>
+          <div class="mt-4 flex flex-row align-content-end flex-grow-1">
+            <i class="pi pi-phone ml-3" style="font-size: 1.7rem; color: #0b9cd7"></i>
+            <span class="fonte text-base pl-3 flex-grow-1">{{userPhone}}</span>
+          </div>
+          <div class="mt-4 flex flex-row align-content-end flex-grow-1">
+            <i class="pi pi-envelope ml-3" style="font-size: 1.7rem; color: #0b9cd7"></i>
+            <span class="fonte text-base pl-3 flex-grow-1">{{userEmail}}</span>
+          </div>
+          <div class="mt-4">
+            <a pButton type="button" href="mailto:{{userEmail}}" label="Enviar mensagem"></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="flex flex-column col-12 shadow-2 p-3 border-round mt-5">
+          <p-gmap #gmap [options]="options" [overlays]="overlays" [style]="{'width':'100%', 'height':'300px', 'margin-bottom':'1rem'}"></p-gmap>
+          <div class="flex flex-row align-content-end flex-grow-1">
+            <i class="pi pi-map-marker" style="font-size: 1.75rem; color: #0b9cd7"></i>
+            <span class="fonte text-base pl-3 flex-grow-1">{{districtName}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
